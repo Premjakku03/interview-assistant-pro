@@ -273,7 +273,7 @@ function App() {
           <div className="header-content">
             <RobotOutlined className="header-icon" spin />
             <Title level={1} className="app-title">
-              AI-Powered Interview Assistant
+               AI Interview Assistant Pro 
             </Title>
             <Text className="app-subtitle">
               Smart Interviews • Real-time Evaluation • Professional Insights
