@@ -1,0 +1,1 @@
+    setSelectedCandidate: (state, action: PayloadAction<string>) =

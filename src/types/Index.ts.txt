@@ -1,0 +1,46 @@
+export interface Candidate {
+  id: string;
+  name: string;
+  email: string;
+  phone: string;
+  resumeText: string;
+  score: number;
+  summary: string;
+  chatHistory: ChatMessage[];
+  status: 'pending' | 'in-progress' | 'completed';  // ← Note the | symbols here
+  createdAt: Date;
+}
+
+export interface ChatMessage {
+  id: string;
+  type: 'question' | 'answer' | 'system';  // ← And here
+  content: string;
+  timestamp: Date;
+  questionId?: string;
+  evaluation?: {
+    score: number;
+    feedback: string;
+  };
+}
+
+export interface Question {
+  id: string;
+  content: string;
+  difficulty: 'easy' | 'medium' | 'hard';  // ← And here
+  timeAllowed: number;
+  answer?: string;
+  evaluation?: {
+    score: number;
+    feedback: string;
+  };
+}
+
+export interface InterviewState {
+  currentCandidateId: string | null;  // ← And here
+  currentStep: 'resume_upload' | 'collecting_info' | 'interview' | 'completed';  // ← And here
+  currentQuestionIndex: number;
+  questions: Question[];
+  timer: number;
+  isPaused: boolean;
+  missingFields: string[];
+}
